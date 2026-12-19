@@ -1,0 +1,55 @@
+<div class="page">
+  <div class="content">
+    <h1>Sobre nós</h1>
+    <section class="place">
+      <div>
+        <h2 class="underlined">Como nos encontrar</h2>
+        <iframe
+          title="Mapa do bloco D do Instituto Mauá de Tecnologia"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d228.42158470829554!2d-46.57339573814976!3d-23.64928883953957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce4337c13fd369%3A0x65e1e4c0f10a2e98!2sBloco%20D%20-%20Pra%C3%A7a%20Mau%C3%A1%2C%201%20-%20Mau%C3%A1%2C%20S%C3%A3o%20Caetano%20do%20Sul%20-%20SP%2C%2009580-050!5e0!3m2!1sen!2sbr!4v1666907909118!5m2!1sen!2sbr"
+        ></iframe>
+      </div>
+      <div>
+        <p>
+          Nós da Mauá Esports estamos localizados dentro do campus do
+          <b>Instituto Mauá de Tecnologia</b>, no bloco D.
+        </p>
+        <p>Segue abaixo o endereço:</p>
+        <address appReveal>
+          <strong>Praça Mauá, 1 - Mauá, São Caetano do Sul - SP, 09580-900</strong>
+          Instituto Mauá de Tecnologia
+        </address>
+      </div>
+    </section>
+  </div>
+  <section class="who">
+    <div class="content">
+      <h2 class="underlined">Quem somos?</h2>
+      <p>
+        <b>Mauá Esports</b> é a equipe de esportes eletrônicos que representa o IMT (Instituto Mauá
+        de Tecnologia) em jogos como League of Legends, Counter Strike, Fifa, Clash Royale, entre
+        outros!
+      </p>
+      <p>
+        Fundada em 2016, a Mauá Esports é responsável pela administração, recrutamento e treinamento
+        das equipes de esportes eletrônicos do Instituto Mauá de Tecnologia. Além disso, realiza
+        eventos para alunos e não alunos universitários.
+      </p>
+      <img class="team" src="images/about/banner.webp" alt="" loading="lazy" appReveal />
+    </div>
+  </section>
+  <section class="partners">
+    <h2>Parcerias</h2>
+    <ul>
+      @for (partner of partners; track partner.image) {
+        <li>
+          <img [src]="'images/about/' + partner.image + '.webp'" alt="" loading="lazy" />
+          {{ partner.name }}
+        </li>
+      }
+    </ul>
+  </section>
+</div>
+<app-footer />

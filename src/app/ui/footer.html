@@ -1,0 +1,38 @@
+<footer>
+  <div class="columns">
+    <section>
+      <h2>Quem somos?</h2>
+      <p>
+        Somos alunos do <strong>IMT</strong> do curso Ciência da Computação. O site foi desenvolvido
+        a fim de centralizar informações sobre a entidade Mauá Esports.
+      </p>
+    </section>
+    <section>
+      <h2>Integrantes</h2>
+      <ul>
+        @for (author of authors; track author.url) {
+          <li>
+            <a [href]="author.url">{{ author.name }}</a>
+          </li>
+        }
+      </ul>
+    </section>
+    <section>
+      <h2>Suporte</h2>
+      <ul>
+        <li><a href="https://linktr.ee/mauesport">Contatos</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Siga-nos</h2>
+      <div class="networks">
+        @for (network of networks; track network.url) {
+          <a [href]="network.url" [attr.aria-label]="network.name">
+            <fa-icon [icon]="network.icon" />
+          </a>
+        }
+      </div>
+    </section>
+  </div>
+  <p class="rights">© Todos os direitos reservados.</p>
+</footer>

@@ -1,0 +1,54 @@
+nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 14px 20px;
+  min-height: 200px;
+  margin: 100px 0 14px;
+  padding: 30px 15px;
+  background: #081d3d;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 85%);
+}
+
+/* Light line, slightly folded, above and below the bar. */
+nav::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12px 0;
+  background: linear-gradient(75deg, #9ef6d2, #7ecaed);
+  clip-path: polygon(0 0, 50% 12px, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%);
+}
+
+a {
+  width: 72px;
+  height: 72px;
+  padding: 5px;
+  border-radius: 50%;
+  box-shadow: 1px 2px 4px 1px rgb(0 0 0 / 75%);
+  transition: 0.4s ease;
+}
+
+a:hover {
+  transform: scale(1.08);
+}
+
+a.active {
+  box-shadow: 0 0 0 3px #9ef6d2;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+@media (max-width: 1100px) {
+  a {
+    width: 52px;
+    height: 52px;
+  }
+}

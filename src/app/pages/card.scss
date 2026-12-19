@@ -1,0 +1,48 @@
+:host {
+  display: grid;
+  min-height: 100dvh;
+  padding: 100px 16px 40px;
+  place-items: center;
+}
+
+form {
+  display: grid;
+  gap: 30px;
+  width: min(100%, 420px);
+  padding: 40px;
+  border-radius: 10px;
+  background: #e3e3e3;
+  --line-label: #103d55;
+}
+
+h1 {
+  color: #103d55;
+  font-size: 1.5em;
+  letter-spacing: 4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+button {
+  justify-self: start;
+  margin-top: 30px;
+  padding: 10px 20px;
+  border: 2px solid #103d55;
+  border-radius: 5px;
+  background: transparent;
+  color: #103d55;
+  cursor: pointer;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  transition: 0.4s;
+}
+
+button:hover {
+  background: #103d55;
+  color: #fff;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.5;
+}

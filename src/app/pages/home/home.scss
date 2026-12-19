@@ -1,0 +1,205 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 16vw, 300px);
+  min-height: 620px;
+  padding: 110px 20px 90px;
+  background: var(--night);
+  color: #fff;
+}
+
+.hero img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1 {
+  width: fit-content;
+  margin-bottom: 20px;
+  background: var(--ice);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2.2em, 6vw, 3.2em);
+}
+
+.hero p {
+  font-size: 1.35em;
+  line-height: 1.7;
+}
+
+.buttons {
+  display: flex;
+  gap: 24px;
+  margin-top: 45px;
+}
+
+.more,
+.join {
+  padding: 8px 12px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 1.15em;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.more {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.more:hover {
+  border-color: var(--gold-dark);
+  background: var(--gold-dark);
+}
+
+.join:hover {
+  background: #fff;
+  color: #171717;
+}
+
+/* White page that starts with a slightly folded edge. */
+.page {
+  position: relative;
+  padding: 10px 20px 100px;
+  background: #fff;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: -30px 0 auto;
+  height: 60px;
+  background: #fff;
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+}
+
+.banner {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(100%, 1000px);
+  margin: 30px auto 90px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgb(53 72 91 / 14%);
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.banner::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 12% 10% -8%;
+  background: linear-gradient(270deg, #0fffc1, #7e0fff);
+  background-size: 200% 200%;
+  filter: blur(60px);
+  animation: glow 10s ease infinite;
+}
+
+@keyframes glow {
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.highlights {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+h2 {
+  width: fit-content;
+  margin: 0 0 20px 20px;
+}
+
+.timeline {
+  padding: 50px clamp(16px, 8vw, 120px);
+  border-radius: 20px;
+  background: var(--night);
+  color: #fff;
+  font-size: 1.1em;
+}
+
+.timeline > section {
+  position: relative;
+  padding: 0 0 50px clamp(20px, 4vw, 50px);
+  border-left: 2px solid rgb(255 255 255 / 31%);
+}
+
+.timeline > section::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #8793ab;
+  border-radius: 50%;
+  background: #081d3d;
+}
+
+.timeline > section:last-child {
+  padding-bottom: 0;
+}
+
+h3 {
+  width: fit-content;
+  margin-bottom: 20px;
+  background: var(--ice);
+  background-clip: text;
+  color: transparent;
+  font-size: 1.25em;
+  text-transform: uppercase;
+}
+
+.timeline p + p {
+  margin-top: 20px;
+}
+
+b {
+  color: #93aede;
+}
+
+.selection {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 5px;
+  background: center / cover;
+  box-shadow: 2px 0 50px -10px #89d9e4a1;
+}
+
+.selection p {
+  max-width: 640px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+    text-align: center;
+  }
+
+  .hero img {
+    display: none;
+  }
+
+  h1 {
+    margin-inline: auto;
+  }
+
+  .hero p {
+    font-size: 1.1em;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+}

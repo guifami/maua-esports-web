@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  padding: 120px 20px 60px;
+  color: #fff;
+  --line: #fff;
+}
+
+h1 {
+  grid-column: 1 / -1;
+  font-size: 1.6em;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 30px;
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+}
+
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #fff;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  resize: vertical;
+}
+
+option {
+  color: #000;
+}
+
+button {
+  justify-self: end;
+  padding: 10px 20px;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #fff;
+  color: #222;
+}
+
+.message {
+  display: grid;
+  gap: 30px;
+  padding-top: 80px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.message a {
+  color: #e9a82e;
+  text-decoration: none;
+}
+
+.lock {
+  color: #59c9ff;
+}
+
+.sent {
+  color: #fcff59;
+}
+
+@media (max-width: 700px) {
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h1 {
+    font-size: 1.2em;
+  }
+}

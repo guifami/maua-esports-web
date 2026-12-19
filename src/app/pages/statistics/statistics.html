@@ -1,0 +1,8 @@
+<h1>Mauá Esports</h1>
+<div class="charts">
+  @for (chart of charts; track chart.name) {
+    <figure [class.wide]="chart.wide">
+      <canvas role="img" [attr.aria-label]="chart.name" [appChart]="chart.config"></canvas>
+    </figure>
+  }
+</div>

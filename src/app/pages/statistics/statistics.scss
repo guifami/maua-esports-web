@@ -1,0 +1,38 @@
+h1 {
+  padding: 40px 20px;
+  color: #fff;
+  font-size: clamp(1.8em, 5vw, 2.4em);
+  text-align: center;
+  text-shadow: 2px 2px #000;
+  text-transform: uppercase;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  width: min(92%, 1400px);
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+figure {
+  grid-column: span 4;
+  min-width: 0;
+  height: clamp(260px, 24vw, 400px);
+  padding: 14px;
+  border-radius: 5px;
+  background: #d7f5ff;
+}
+
+.wide {
+  grid-column: span 6;
+}
+
+@media (max-width: 1000px) {
+  figure,
+  .wide {
+    grid-column: 1 / -1;
+    height: 300px;
+  }
+}

@@ -1,0 +1,33 @@
+<a class="brand" routerLink="/home">
+  <img src="images/logo.webp" alt="" width="50" height="50" /> Mauá Esports
+</a>
+<button
+  type="button"
+  class="toggle"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="open() ? 'Fechar menu' : 'Abrir menu'"
+  (click)="open.set(!open())"
+>
+  <fa-icon [icon]="open() ? icons.close : icons.open" />
+</button>
+<nav aria-label="Principal" [class.open]="open()" (click)="open.set(false)">
+  <div class="items">
+    @for (link of links; track link.path) {
+      <a
+        class="link"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLink]="link.path"
+        >{{ link.label }}</a
+      >
+    }
+    @if (session.login(); as login) {
+      <a class="sign-out" routerLink="/home" (click)="session.signOut()">
+        {{ login }} <fa-icon [icon]="icons.signOut" title="Sair" />
+      </a>
+    } @else {
+      <a class="button outlined" routerLink="/login">Login</a>
+      <a class="button filled" routerLink="/register">Cadastre-se</a>
+    }
+  </div>
+</nav>

@@ -1,0 +1,65 @@
+@if (!session.login()) {
+  <section class="message">
+    <h1>
+      <fa-icon class="lock" [icon]="icons.lock" /> Você precisa de um cadastro para se inscrever.
+    </h1>
+    <p>Ainda não possui uma conta? Clique <a routerLink="/register">aqui</a></p>
+  </section>
+} @else if (session.applied()) {
+  <section class="message">
+    <h1>
+      <fa-icon class="sent" [icon]="icons.sent" /> Você já se inscreveu, estamos analisando seu
+      perfil.
+    </h1>
+    <p>Nossa equipe entrará em contato por e-mail.</p>
+    <p>Boa sorte ;)</p>
+  </section>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="apply()">
+    <h1>Inscreva-se</h1>
+    <app-line-field
+      name="name"
+      label="Nome"
+      autocomplete="name"
+      [icon]="icons.user"
+      [control]="form.controls.name"
+    />
+    <app-line-field
+      name="email"
+      label="E-mail"
+      type="email"
+      autocomplete="email"
+      [icon]="icons.email"
+      [control]="form.controls.email"
+    />
+    <app-line-field
+      name="phone"
+      label="Celular"
+      type="tel"
+      autocomplete="tel"
+      [icon]="icons.phone"
+      [control]="form.controls.phone"
+    />
+    <label>
+      <span><fa-icon [icon]="icons.course" /> Curso</span>
+      <select formControlName="course">
+        @for (course of courses; track course) {
+          <option [value]="course">{{ course }}</option>
+        }
+      </select>
+    </label>
+    <label class="full">
+      <span><fa-icon [icon]="icons.team" /> Qual equipe você deseja participar?</span>
+      <select formControlName="team">
+        @for (team of teams; track team) {
+          <option [value]="team">{{ team }}</option>
+        }
+      </select>
+    </label>
+    <label class="full">
+      <span><fa-icon [icon]="icons.reason" /> Por que você quer fazer parte da Mauá Esports?</span>
+      <textarea rows="7" formControlName="reason"></textarea>
+    </label>
+    <button class="full" type="submit">Enviar</button>
+  </form>
+}

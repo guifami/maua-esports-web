@@ -1,0 +1,32 @@
+@if (game(); as game) {
+  <article [style.background-image]="'url(images/games/' + game.background + '.webp)'">
+    <div class="text">
+      <h1>{{ game.title }}</h1>
+      <h2 class="underlined">Competitivo</h2>
+      <p [innerHTML]="game.intro"></p>
+      <div class="summary">
+        <img
+          alt=""
+          [src]="'images/characters/' + game.character.image + '.webp'"
+          [class.flipped]="game.character.flipped"
+          [style.width.px]="game.character.width"
+        />
+        <div>
+          <h3>Resumo</h3>
+          <p [innerHTML]="game.summary"></p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <section class="team">
+    <h2>{{ game.teamTitle }}</h2>
+    <ul>
+      @for (player of game.players; track player.name) {
+        <li><img [src]="'images/players/' + player.icon + '.webp'" alt="" />{{ player.name }}</li>
+      }
+    </ul>
+  </section>
+  <app-footer />
+} @else {
+  <p class="missing">Não encontramos esse jogo. Escolha um dos ícones acima.</p>
+}
